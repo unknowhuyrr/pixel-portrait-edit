@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow
-        run: pip install Pillow
+      - name: Install Pillow and FFmpeg helper
+        run: pip install Pillow imageio-ffmpeg
 
       - name: Create portrait
         run: python dot_portrait.py
@@ -25,10 +25,14 @@ jobs:
       - name: Create animation
         run: python animate_portrait.py
 
-      - name: Upload results
+      - name: Create final video
+        run: python make_video.py
+
+      - name: Upload final results
         uses: actions/upload-artifact@v4
         with:
-          name: pixel-portrait-results
+          name: final-portrait-video
           path: |
             dot_portrait.png
             dot_portrait.gif
+            aman_portrait_reel.mp4
