@@ -22,8 +22,13 @@ jobs:
       - name: Create portrait
         run: python dot_portrait.py
 
-      - name: Upload result
+      - name: Create animation
+        run: python animate_portrait.py
+
+      - name: Upload results
         uses: actions/upload-artifact@v4
         with:
-          name: dot-portrait
-          path: dot_portrait.png
+          name: pixel-portrait-results
+          path: |
+            dot_portrait.png
+            dot_portrait.gif
