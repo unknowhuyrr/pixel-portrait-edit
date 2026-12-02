@@ -41,7 +41,7 @@ random.shuffle(points)
 frames = []
 
 total = len(points)
-frame_count = 60
+frame_count = 100
 
 for frame_no in range(frame_count):
 
@@ -67,7 +67,7 @@ for frame_no in range(frame_count):
     frames.append(frame)
 
 # Hold final portrait
-for _ in range(12):
+for _ in range(15):
     frames.append(frames[-1].copy())
 
 # Save GIF
@@ -75,7 +75,7 @@ frames[0].save(
     OUTPUT,
     save_all=True,
     append_images=frames[1:],
-    duration=55,
+    duration=90,
     loop=0,
     optimize=False
 )
